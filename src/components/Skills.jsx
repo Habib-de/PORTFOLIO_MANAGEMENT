@@ -132,10 +132,10 @@ const Skills = () => {
   ];
 
   const stats = [
-    { label: 'Years Coding', value: '3+', icon: '🚀' },
-    { label: 'Projects Built', value: '10+', icon: '💻' },
+    { label: 'Years Coding', value: '5+', icon: '🚀' },
+    { label: 'Projects Built', value: '30+', icon: '💻' },
     { label: 'Technologies', value: '20+', icon: '🔧' },
-    { label: 'BSc CS', value: 'Honors', icon: '🎓' },
+    { label: 'BSc CS', value: 'First Class', icon: '🎓' },
   ];
 
   return (
