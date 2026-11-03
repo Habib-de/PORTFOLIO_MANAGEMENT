@@ -124,7 +124,7 @@ const Header = () => {
               <h1 className="text-base sm:text-xl font-bold text-white leading-tight">Abib Ahmed</h1>
               <p className="text-[10px] sm:text-xs text-gray-400 flex items-center gap-1">
                 <FaBrain className="text-secondary" size={8} />
-                <span className="whitespace-normal">Full-Stack Developer & AI Enthusiast</span>
+                <span className="whitespace-normal">Software Engineer | Full-Stack & Backend Systems</span>
               </p>
             </div>
           </motion.a>

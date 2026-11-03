@@ -1,105 +1,151 @@
 // src/components/Skills.jsx
-import React, { useState, useEffect } from 'react';
-import { 
-  FaReact, FaNodeJs, FaPython, FaAws, 
-  FaDatabase, FaGit, FaDocker, FaFigma,
-  FaJs, FaHtml5, FaCss3, FaVuejs
-} from 'react-icons/fa';
-import { 
-  SiTensorflow, SiMongodb, SiPostgresql, 
-  SiTailwindcss, SiTypescript, SiNextdotjs,
-  SiRedux, SiFirebase, SiGraphql, SiKubernetes,
-  SiDjango, SiFlask, SiExpress, SiJest, SiMysql
-} from 'react-icons/si';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
+import {
+  // Frontend
+  FaReact, FaJs, FaHtml5, FaCss3,
+  // Backend
+  FaNodeJs, FaPython, FaJava,
+  // Tools & Cloud
+  FaGit, FaGithub, FaDocker, FaAws, FaFigma,
+  FaTerminal,
+  // Nav arrows
+  FaChevronLeft, FaChevronRight,
+} from 'react-icons/fa';
+import {
+  SiVite, SiTailwindcss, SiTypescript, SiFramer,
+  SiSpringboot, SiExpress, SiMysql, SiMongodb,
+  SiTensorflow, SiPostman,
+  SiVercel, SiIntellijidea,
+} from 'react-icons/si';
 
-const Skills = () => {
-  const [activeCategory, setActiveCategory] = useState('all');
-  const [animated, setAnimated] = useState(false);
+/* ============================================================
+   MARQUEE ROW COMPONENT
+   ============================================================ */
+const MarqueeRow = ({ items, direction = 'left', speed = 40 }) => {
+  const scrollerRef = useRef(null);
+  const duplicated = [...items, ...items];
 
-  useEffect(() => {
-    setAnimated(true);
-  }, []);
-
-  const skillCategories = [
-    {
-      name: 'Frontend',
-      icon: <FaReact />,
-      color: 'from-blue-500 to-cyan-500',
-      shadow: 'shadow-blue-500/20',
-      skills: [
-        { name: 'React', level: 95, icon: <FaReact />, color: 'text-blue-400', category: 'frontend', years: 4 },
-        // { name: 'Next.js', level: 90, icon: <SiNextdotjs />, color: 'text-white', category: 'frontend', years: 3 },
-        { name: 'JavaScript', level: 95, icon: <FaJs />, color: 'text-yellow-400', category: 'frontend', years: 5 },
-        { name: 'TypeScript', level: 85, icon: <SiTypescript />, color: 'text-blue-500', category: 'frontend', years: 3 },
-        { name: 'TailwindCSS', level: 90, icon: <SiTailwindcss />, color: 'text-cyan-400', category: 'frontend', years: 3 },
-        { name: 'Redux', level: 85, icon: <SiRedux />, color: 'text-purple-400', category: 'frontend', years: 3 },
-        { name: 'Vue.js', level: 75, icon: <FaVuejs />, color: 'text-green-500', category: 'frontend', years: 2 },
-        { name: 'HTML5', level: 95, icon: <FaHtml5 />, color: 'text-orange-500', category: 'frontend', years: 5 },
-        { name: 'CSS3', level: 90, icon: <FaCss3 />, color: 'text-blue-500', category: 'frontend', years: 5 },
-      ]
-    },
-    {
-      name: 'Backend',
-      icon: <FaNodeJs />,
-      color: 'from-green-500 to-emerald-500',
-      shadow: 'shadow-green-500/20',
-      skills: [
-        { name: 'Node.js', level: 90, icon: <FaNodeJs />, color: 'text-green-500', category: 'backend', years: 4 },
-        { name: 'Python', level: 85, icon: <FaPython />, color: 'text-yellow-500', category: 'backend', years: 4 },
-        { name: 'Express', level: 88, icon: <SiExpress />, color: 'text-gray-400', category: 'backend', years: 4 },
-        { name: 'Django', level: 80, icon: <SiDjango />, color: 'text-green-600', category: 'backend', years: 3 },
-        { name: 'Flask', level: 75, icon: <SiFlask />, color: 'text-gray-400', category: 'backend', years: 2 },
-        { name: 'PostgreSQL', level: 85, icon: <SiPostgresql />, color: 'text-blue-400', category: 'backend', years: 4 },
-        { name: 'MongoDB', level: 88, icon: <SiMongodb />, color: 'text-green-400', category: 'backend', years: 4 },
-        { name: 'GraphQL', level: 80, icon: <SiGraphql />, color: 'text-pink-500', category: 'backend', years: 2 },
-        { name: 'Firebase', level: 85, icon: <SiFirebase />, color: 'text-yellow-500', category: 'backend', years: 3 },
-      ]
-    },
-    {
-      name: 'AI/ML & DevOps',
-      icon: <SiTensorflow />,
-      color: 'from-purple-500 to-pink-500',
-      shadow: 'shadow-purple-500/20',
-      skills: [
-        { name: 'TensorFlow', level: 82, icon: <SiTensorflow />, color: 'text-orange-400', category: 'ai', years: 3 },
-        { name: 'AWS', level: 78, icon: <FaAws />, color: 'text-yellow-500', category: 'devops', years: 3 },
-        { name: 'Docker', level: 75, icon: <FaDocker />, color: 'text-blue-500', category: 'devops', years: 2 },
-        { name: 'Kubernetes', level: 70, icon: <SiKubernetes />, color: 'text-blue-600', category: 'devops', years: 2 },
-        { name: 'Git', level: 92, icon: <FaGit />, color: 'text-orange-500', category: 'devops', years: 5 },
-        // { name: 'Jest', level: 80, icon: <SiJest />, color: 'text-red-500', category: 'devops', years: 3 },
-        { name: 'Databases', level: 85, icon: <FaDatabase />, color: 'text-gray-400', category: 'devops', years: 4 },
-        { name: 'Figma', level: 75, icon: <FaFigma />, color: 'text-purple-400', category: 'design', years: 2 },
-      ]
-    }
-  ];
-
-  // Flatten all skills for filtering
-  const allSkills = skillCategories.flatMap(cat => cat.skills);
-  
-  // Get filtered skills based on active category
-  const getFilteredSkills = () => {
-    if (activeCategory === 'all') return allSkills;
-    return allSkills.filter(skill => skill.category === activeCategory);
+  const nudge = (dir) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const amount = 240;
+    el.scrollBy({ left: dir === 'right' ? amount : -amount, behavior: 'smooth' });
   };
 
-  const filteredSkills = getFilteredSkills();
+  const animationClass = direction === 'left' ? 'marquee-left' : 'marquee-right';
 
-  // Category filter buttons
-  const categories = [
-    { id: 'all', name: 'All Skills', color: 'from-gray-500 to-gray-600' },
-    { id: 'frontend', name: 'Frontend', color: 'from-blue-500 to-cyan-500' },
-    { id: 'backend', name: 'Backend', color: 'from-green-500 to-emerald-500' },
-    { id: 'ai', name: 'AI/ML', color: 'from-purple-500 to-pink-500' },
-    { id: 'devops', name: 'DevOps', color: 'from-orange-500 to-red-500' },
+  return (
+    <div className="group relative">
+      {/* Left arrow */}
+      <button
+        onClick={() => nudge('left')}
+        className="hidden md:flex absolute left-2 top-1/2 -translate-y-1/2 z-20 items-center justify-center w-10 h-10 rounded-full bg-gray-900/80 border border-gray-700 text-white opacity-0 group-hover:opacity-100 hover:bg-primary/30 hover:border-primary/50 transition-all duration-300 backdrop-blur-sm"
+        aria-label="Scroll left"
+      >
+        <FaChevronLeft size={14} />
+      </button>
+
+      {/* Right arrow */}
+      <button
+        onClick={() => nudge('right')}
+        className="hidden md:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 items-center justify-center w-10 h-10 rounded-full bg-gray-900/80 border border-gray-700 text-white opacity-0 group-hover:opacity-100 hover:bg-primary/30 hover:border-primary/50 transition-all duration-300 backdrop-blur-sm"
+        aria-label="Scroll right"
+      >
+        <FaChevronRight size={14} />
+      </button>
+
+      {/* Fade edges */}
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-dark to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-dark to-transparent z-10" />
+
+      {/* Scroller */}
+      <div
+        ref={scrollerRef}
+        className="overflow-hidden py-3"
+        style={{
+          maskImage:
+            'linear-gradient(90deg, transparent, black 5%, black 95%, transparent)',
+          WebkitMaskImage:
+            'linear-gradient(90deg, transparent, black 5%, black 95%, transparent)',
+        }}
+      >
+        <div
+          className={`flex gap-4 w-max ${animationClass}`}
+          style={{ animationDuration: `${speed}s` }}
+        >
+          {duplicated.map((tech, i) => (
+            <div
+              key={`${tech.name}-${i}`}
+              className="flex-shrink-0 flex items-center gap-3 px-5 py-3 bg-gray-800/60 backdrop-blur-sm border border-gray-700/60 rounded-xl hover:border-primary/50 hover:bg-gray-800/90 transition-all duration-300 group/pill cursor-default"
+            >
+              <span className={`text-2xl ${tech.color} group-hover/pill:scale-110 transition-transform`}>
+                {tech.icon}
+              </span>
+              <span className="text-sm font-medium text-gray-200 whitespace-nowrap">
+                {tech.name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ============================================================
+   MAIN SKILLS SECTION
+   ============================================================ */
+const Skills = () => {
+  const frontendSkills = [
+    { name: 'React', icon: <FaReact />, color: 'text-cyan-400' },
+    { name: 'Vite', icon: <SiVite />, color: 'text-purple-400' },
+    { name: 'JavaScript', icon: <FaJs />, color: 'text-yellow-400' },
+    { name: 'TypeScript', icon: <SiTypescript />, color: 'text-blue-400' },
+    { name: 'TailwindCSS', icon: <SiTailwindcss />, color: 'text-cyan-400' },
+    { name: 'HTML5', icon: <FaHtml5 />, color: 'text-orange-500' },
+    { name: 'CSS3', icon: <FaCss3 />, color: 'text-blue-400' },
+    { name: 'Framer Motion', icon: <SiFramer />, color: 'text-purple-400' },
+  ];
+
+  const backendSkills = [
+    { name: 'Java', icon: <FaJava />, color: 'text-red-400' },
+    { name: 'Spring Boot', icon: <SiSpringboot />, color: 'text-green-400' },
+    { name: 'Node.js', icon: <FaNodeJs />, color: 'text-green-500' },
+    { name: 'Express', icon: <SiExpress />, color: 'text-gray-300' },
+    { name: 'Python', icon: <FaPython />, color: 'text-yellow-400' },
+    { name: 'REST APIs', icon: <FaTerminal />, color: 'text-emerald-400' },
+    { name: 'MySQL', icon: <SiMysql />, color: 'text-blue-400' },
+    { name: 'MongoDB', icon: <SiMongodb />, color: 'text-green-400' },
+  ];
+
+  const toolsSkills = [
+    { name: 'Git', icon: <FaGit />, color: 'text-orange-500' },
+    { name: 'GitHub', icon: <FaGithub />, color: 'text-gray-200' },
+    { name: 'Docker', icon: <FaDocker />, color: 'text-blue-400' },
+    { name: 'AWS', icon: <FaAws />, color: 'text-yellow-500' },
+    { name: 'Postman', icon: <SiPostman />, color: 'text-orange-400' },
+    { name: 'Figma', icon: <FaFigma />, color: 'text-purple-400' },
+    { name: 'IntelliJ', icon: <SiIntellijidea />, color: 'text-pink-400' },
+    { name: 'Vercel', icon: <SiVercel />, color: 'text-gray-200' },
+    { name: 'TensorFlow', icon: <SiTensorflow />, color: 'text-orange-400' },
+  ];
+
+  const stats = [
+    { label: 'Years Coding', value: '3+', icon: '🚀' },
+    { label: 'Projects Built', value: '10+', icon: '💻' },
+    { label: 'Technologies', value: '20+', icon: '🔧' },
+    { label: 'BSc CS', value: 'Honors', icon: '🎓' },
   ];
 
   return (
-    <section id="skills" className="py-20 bg-gradient-to-b from-dark to-gray-900 relative overflow-hidden">
-      {/* Background Decorative Elements */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/10 rounded-full blur-3xl"></div>
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-secondary/10 rounded-full blur-3xl"></div>
+    <section
+      id="skills"
+      className="py-20 bg-gradient-to-b from-dark to-gray-900 relative overflow-hidden"
+    >
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-40 -right-40 w-80 h-80 bg-primary/10 rounded-full blur-3xl" />
+        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-secondary/10 rounded-full blur-3xl" />
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
@@ -108,250 +154,111 @@ const Skills = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
+          viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <span className="text-primary font-semibold text-sm uppercase tracking-wider">Expertise</span>
+          <span className="text-primary font-semibold text-sm uppercase tracking-wider">
+            Expertise
+          </span>
           <h2 className="text-4xl md:text-5xl font-bold text-white mt-4 mb-4">
             Technical <span className="gradient-text">Skills</span>
           </h2>
           <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-            I've mastered these technologies through years of hands-on experience and continuous learning.
+            The tools and technologies I use to build modern, scalable full-stack
+            applications — from UI to database.
           </p>
         </motion.div>
 
-        {/* Stats Cards */}
+        {/* Stats Row */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12"
+          transition={{ duration: 0.6, delay: 0.15 }}
+          viewport={{ once: true }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12 max-w-4xl mx-auto"
         >
-          {[
-            { label: 'Years Experience', value: '5+', icon: '🚀' },
-            { label: 'Projects Completed', value: '50+', icon: '💻' },
-            { label: 'Technologies', value: '30+', icon: '🔧' },
-            { label: 'Happy Clients', value: '25+', icon: '🤝' },
-          ].map((stat, index) => (
+          {stats.map((stat) => (
             <div
-              key={index}
-              className="bg-gray-800/30 backdrop-blur-sm rounded-xl p-6 text-center border border-gray-700/50 hover:border-primary/50 transition-all duration-300 group"
+              key={stat.label}
+              className="bg-gray-800/30 backdrop-blur-sm rounded-xl p-5 text-center border border-gray-700/50 hover:border-primary/50 transition-all duration-300 group"
             >
-              <div className="text-3xl mb-2 group-hover:scale-110 transition-transform">{stat.icon}</div>
-              <div className="text-2xl font-bold text-white mb-1">{stat.value}</div>
-              <div className="text-sm text-gray-400">{stat.label}</div>
+              <div className="text-3xl mb-2 group-hover:scale-110 transition-transform">
+                {stat.icon}
+              </div>
+              <div className="text-2xl font-bold text-white mb-1">
+                {stat.value}
+              </div>
+              <div className="text-xs text-gray-400 uppercase tracking-wider">
+                {stat.label}
+              </div>
             </div>
           ))}
         </motion.div>
 
-        {/* Category Filter */}
+        {/* Marquee Rows */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-wrap justify-center gap-3 mb-12"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          viewport={{ once: true }}
+          className="space-y-4 max-w-6xl mx-auto"
         >
-          {categories.map((category) => (
-            <button
-              key={category.id}
-              onClick={() => setActiveCategory(category.id)}
-              className={`relative px-6 py-3 rounded-full font-semibold transition-all duration-300 overflow-hidden group
-                ${activeCategory === category.id 
-                  ? 'text-white' 
-                  : 'text-gray-400 hover:text-white'
-                }`}
-            >
-              {/* Background Gradient */}
-              <div className={`absolute inset-0 bg-gradient-to-r ${category.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
-              
-              {/* Active Indicator */}
-              {activeCategory === category.id && (
-                <motion.div
-                  layoutId="activeCategory"
-                  className={`absolute inset-0 bg-gradient-to-r ${category.color}`}
-                  initial={false}
-                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                />
-              )}
-              
-              {/* Text */}
-              <span className="relative z-10">{category.name}</span>
-            </button>
-          ))}
+          <div>
+            <p className="text-xs uppercase tracking-widest text-gray-500 mb-2 pl-1">
+              Frontend
+            </p>
+            <MarqueeRow items={frontendSkills} direction="left" speed={35} />
+          </div>
+
+          <div>
+            <p className="text-xs uppercase tracking-widest text-gray-500 mb-2 pl-1">
+              Backend & Databases
+            </p>
+            <MarqueeRow items={backendSkills} direction="right" speed={40} />
+          </div>
+
+          <div>
+            <p className="text-xs uppercase tracking-widest text-gray-500 mb-2 pl-1">
+              Tools & Cloud
+            </p>
+            <MarqueeRow items={toolsSkills} direction="left" speed={45} />
+          </div>
         </motion.div>
 
-        {/* Skills Grid */}
-        <motion.div
-          key={activeCategory}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
-          {filteredSkills.map((skill, index) => {
-            // Find category color for this skill
-            const category = skillCategories.find(cat => 
-              cat.skills.some(s => s.name === skill.name)
-            );
-            
-            return (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
-                whileHover={{ scale: 1.02, y: -5 }}
-                className="group relative bg-gray-800/30 backdrop-blur-sm rounded-2xl p-6 border border-gray-700/50 hover:border-primary/50 transition-all duration-300"
-              >
-                {/* Glow Effect */}
-                <div className={`absolute inset-0 bg-gradient-to-r ${category?.color} opacity-0 group-hover:opacity-5 rounded-2xl transition-opacity duration-300`}></div>
-                
-                <div className="relative z-10">
-                  {/* Header */}
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className={`text-3xl ${skill.color} group-hover:scale-110 transition-transform duration-300`}>
-                      {skill.icon}
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-white">{skill.name}</h3>
-                      <p className="text-sm text-gray-400">{skill.years}+ years experience</p>
-                    </div>
-                  </div>
-
-                  {/* Progress Bar */}
-                  <div className="mb-4">
-                    <div className="flex justify-between text-sm mb-2">
-                      <span className="text-gray-400">Proficiency</span>
-                      <span className="text-white font-semibold">{skill.level}%</span>
-                    </div>
-                    <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: animated ? `${skill.level}%` : 0 }}
-                        transition={{ duration: 1, delay: index * 0.1 }}
-                        className={`h-full bg-gradient-to-r ${category?.color} rounded-full relative`}
-                      >
-                        {/* Shimmer Effect */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-shimmer"></div>
-                      </motion.div>
-                    </div>
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2">
-                    <span className={`px-2 py-1 text-xs rounded-full bg-${category?.color.split(' ')[0]}/10 text-${category?.color.split(' ')[1]}`}>
-                      {skill.category}
-                    </span>
-                    <span className="px-2 py-1 text-xs rounded-full bg-gray-700 text-gray-300">
-                      Level {skill.level >= 90 ? 'Expert' : skill.level >= 80 ? 'Advanced' : 'Intermediate'}
-                    </span>
-                  </div>
-
-                  {/* Hover Stats */}
-                  <div className="mt-4 pt-4 border-t border-gray-700/50 hidden group-hover:block animate-fadeIn">
-                    <div className="grid grid-cols-2 gap-2 text-sm">
-                      <div>
-                        <span className="text-gray-400">Projects</span>
-                        <p className="text-white font-semibold">15+</p>
-                      </div>
-                      <div>
-                        <span className="text-gray-400">Certifications</span>
-                        <p className="text-white font-semibold">3</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
-
-        {/* Additional Tools Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+        {/* Closing Note */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-16"
+          viewport={{ once: true }}
+          className="text-center text-gray-500 text-sm mt-12 max-w-xl mx-auto"
         >
-          <h3 className="text-2xl font-bold text-white text-center mb-8">
-            Tools & Technologies I <span className="text-primary">♥</span>
-          </h3>
-          
-          <div className="flex flex-wrap justify-center gap-4">
-            {[
-              { icon: <FaGit />, name: 'Git', color: 'text-orange-500' },
-              { icon: <FaReact />, name: 'React', color: 'text-blue-500' },
-              { icon: <FaReact />, name: 'React Native', color: 'text-blue-600' },
-              { icon: <FaAws />, name: 'AWS', color: 'text-yellow-500' },
-              { icon: <FaHtml5 />, name: 'HTML/CSS', color: 'text-red-500' },
-              { icon: <FaFigma />, name: 'Figma', color: 'text-purple-400' },
-              { icon: <FaDatabase />, name: 'MongoDB', color: 'text-green-500' },
-              { icon: <SiMysql />, name: 'MySQL', color: 'text-blue-400' },
-              { icon: <FaNodeJs />, name: 'Node.js', color: 'text-green-600' },
-            ].map((tool, index) => (
-              <motion.div
-                key={tool.name}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: index * 0.05 }}
-                whileHover={{ scale: 1.1, y: -5 }}
-                className="group relative"
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-xl blur-lg group-hover:blur-xl transition-all"></div>
-                <div className="relative px-6 py-3 bg-gray-800/50 backdrop-blur-sm rounded-xl border border-gray-700/50 hover:border-primary/50 transition-all duration-300 flex items-center gap-3">
-                  <span className={`text-2xl ${tool.color} group-hover:scale-110 transition-transform`}>
-                    {tool.icon}
-                  </span>
-                  <span className="text-white font-medium">{tool.name}</span>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Skill Distribution Chart */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16 p-8 bg-gray-800/30 backdrop-blur-sm rounded-2xl border border-gray-700/50"
-        >
-          <h3 className="text-2xl font-bold text-white mb-6 text-center">Skill Distribution</h3>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {skillCategories.map((category) => {
-              const avgLevel = Math.round(
-                category.skills.reduce((acc, skill) => acc + skill.level, 0) / category.skills.length
-              );
-              
-              return (
-                <div key={category.name} className="text-center">
-                  <div className={`text-3xl mb-2 text-transparent bg-clip-text bg-gradient-to-r ${category.color}`}>
-                    {category.icon}
-                  </div>
-                  <div className="text-xl font-bold text-white mb-1">{avgLevel}%</div>
-                  <div className="text-sm text-gray-400">{category.name}</div>
-                  <div className="mt-2 h-1 bg-gray-700 rounded-full overflow-hidden">
-                    <div 
-                      className={`h-full bg-gradient-to-r ${category.color} rounded-full`}
-                      style={{ width: `${avgLevel}%` }}
-                    ></div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </motion.div>
+          {/* Always learning — currently exploring{' '}
+          <span className="text-secondary font-medium">MLOps</span> and{' '}
+          <span className="text-primary font-medium">distributed systems</span>. */}
+        </motion.p>
       </div>
 
-      {/* Add required animations to globals.css */}
+      {/* Animations */}
       <style>{`
-        @keyframes shimmer {
-          100% {
-            transform: translateX(100%);
-          }
+        @keyframes marquee-left {
+          from { transform: translateX(0); }
+          to   { transform: translateX(-50%); }
         }
-        .animate-shimmer {
-          animation: shimmer 2s infinite;
+        @keyframes marquee-right {
+          from { transform: translateX(-50%); }
+          to   { transform: translateX(0); }
+        }
+        .marquee-left  { animation: marquee-left  linear infinite; }
+        .marquee-right { animation: marquee-right linear infinite; }
+
+        .group:hover .marquee-left,
+        .group:hover .marquee-right {
+          animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .marquee-left, .marquee-right { animation: none; }
         }
       `}</style>
     </section>

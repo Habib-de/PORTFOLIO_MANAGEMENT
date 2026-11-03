@@ -10,8 +10,9 @@ const Hero = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   
   const roles = [
+    'Software Engineer',
     'Full-Stack Developer',
-    'AI Enthusiast',
+    'Backend Systems Engineer',
     'CS Graduate',
     'Problem Solver'
   ];

@@ -244,11 +244,11 @@ const Footer = () => {
 
             Built with Love
             <div className="flex items-center gap-2 text-sm">
-              <span className="text-gray-500">Built with</span>
+              <span className="text-gray-500"> </span>
               <FaHeart className="text-red-500 animate-pulse" />
-              <span className="text-gray-500">using</span>
+              <span className="text-gray-500"></span>
               <span className="text-white bg-gray-800 px-2 py-1 rounded-lg text-xs font-mono">
-                React + Tailwind
+                {/* React + Tailwind */}
               </span>
             </div>
 
