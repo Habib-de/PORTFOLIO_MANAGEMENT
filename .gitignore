@@ -1,0 +1,12 @@
+﻿node_modules/
+dist/
+build/
+.vite/
+.env
+.env.local
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+portfolio-site/
