@@ -5,6 +5,7 @@ import {
   FaGithub, FaLinkedin, FaTwitter,
   FaCode, FaBrain, FaDatabase
 } from 'react-icons/fa';
+import LanyardBadge from './LanyardBadge';
 
 const Hero = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -36,7 +37,7 @@ const Hero = () => {
       </div>
 
       <div className="container mx-auto px-6 lg:px-8 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="grid lg:grid-cols-2 gap-4 lg:gap-20 items-center pb-10 lg:pb-0">
 
           {/* ==================== LEFT CONTENT ==================== */}
           <motion.div
@@ -141,53 +142,14 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* ==================== RIGHT CONTENT — Profile Image ==================== */}
+          {/* ==================== RIGHT CONTENT — ID Badge ==================== */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="relative lg:-mt-20"
+            className="relative order-first lg:order-none lg:-mt-20"
           >
-            <div className="relative max-w-md mx-auto">
-              {/* Profile Image — responsive sizing */}
-              <div className="relative z-10">
-                <div className="w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 mx-auto rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl">
-                  <img
-                    src="/images/profile.png"
-                    alt="Abib Ahmed"
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src =
-                        'https://ui-avatars.com/api/?name=Abib+Ahmed&background=3B82F6&color=fff&size=400&bold=true';
-                    }}
-                  />
-                </div>
-
-                {/* Decorative Blurs — pointer-events-none so no weird hovers */}
-                <div className="absolute -top-6 -left-6 w-32 h-32 bg-primary/20 rounded-full blur-xl pointer-events-none" />
-                <div className="absolute -bottom-6 -right-6 w-40 h-40 bg-secondary/20 rounded-full blur-xl pointer-events-none" />
-
-                {/* Animated Rings */}
-                <div className="absolute inset-0 border-2 border-primary/30 rounded-full animate-ping pointer-events-none" />
-                <div className="absolute inset-4 border-2 border-secondary/30 rounded-full pointer-events-none" />
-              </div>
-
-              {/* Projects Count Badge — SAME "50+" and "Projects" text */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 }}
-                className="absolute -bottom-2 -right-2 bg-gradient-to-r from-primary to-secondary rounded-xl p-3 md:p-4 shadow-xl z-20"
-              >
-                <div className="text-xl md:text-2xl font-bold text-white leading-tight">
-                30+
-                </div>
-                <div className="text-[10px] md:text-xs text-white/80">
-                  Projects
-                </div>
-              </motion.div>
-            </div>
+            <LanyardBadge />
           </motion.div>
         </div>
 
@@ -196,7 +158,7 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
-          className="absolute bottom-5 md:bottom-8 left-1/2 transform -translate-x-1/2"
+          className="hidden lg:block absolute bottom-8 left-1/2 transform -translate-x-1/2"
         >
           <a
             href="#about"

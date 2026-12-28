@@ -3,7 +3,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
   FaGithub, FaLinkedin, FaTwitter, FaEnvelope,
-  FaHeart, FaRocket, FaCode, FaArrowUp,
+  FaRocket, FaArrowUp,
   FaMapMarkerAlt, FaPhone, FaRegCopyright,
   FaBrain, FaCloud  // Added FaBrain and FaCloud here!
 } from 'react-icons/fa';
@@ -92,13 +92,21 @@ const Footer = () => {
               transition={{ duration: 0.6 }}
               className="lg:col-span-1"
             >
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
-                  <FaCode className="text-white text-xl" />
+              <div className="flex items-center gap-4 mb-5">
+                <div className="shrink-0 rounded-full p-1 bg-gradient-to-br from-primary to-secondary">
+                  <img
+                    src="/images/profile 1.png"
+                    alt="Abib Ahmed"
+                    className="w-20 h-20 rounded-full object-cover object-top bg-white"
+                  />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold text-white">AHMED ABIB</h3>
-                  <p className="text-sm text-gray-400">CS Graduate & AI Enthusiast</p>
+                  <h3 className="text-xl font-bold text-white">Abib Ahmed</h3>
+                  <p className="text-sm text-gray-400">Software Engineer, Full-Stack &amp; Backend Systems</p>
+                  <p className="mt-1 flex items-center gap-2 text-sm text-green-400">
+                    <span className="shrink-0 w-2 h-2 rounded-full bg-green-400" />
+                    Open to opportunities
+                  </p>
                 </div>
               </div>
               
@@ -120,6 +128,7 @@ const Footer = () => {
               </div>
             </motion.div>
 
+            <div className="lg:col-span-2 grid sm:grid-cols-2 gap-12 content-start">
             {/* Quick Links */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -181,6 +190,8 @@ const Footer = () => {
               </div>
             </motion.div>
 
+            </div>
+
             {/* Newsletter / CTA */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -239,17 +250,7 @@ const Footer = () => {
             {/* Copyright */}
             <div className="flex items-center gap-2 text-gray-500 text-sm">
               <FaRegCopyright />
-              <span>{currentYear} AHMED ABIB. All rights reserved.</span>
-            </div>
-
-            Built with Love
-            <div className="flex items-center gap-2 text-sm">
-              <span className="text-gray-500"> </span>
-              <FaHeart className="text-red-500 animate-pulse" />
-              <span className="text-gray-500"></span>
-              <span className="text-white bg-gray-800 px-2 py-1 rounded-lg text-xs font-mono">
-                {/* React + Tailwind */}
-              </span>
+              <span>{currentYear} Abib Ahmed. All rights reserved.</span>
             </div>
 
             {/* Scroll to Top */}
@@ -267,7 +268,7 @@ const Footer = () => {
           {/* Made with Pride */}
           <div className="mt-6 text-center">
             <p className="text-gray-600 text-xs">
-              Designed & Developed by Ahmed Abib • Computer Science Graduate • Nairobi, Kenya
+              Designed & Developed by Abib Ahmed • Computer Science Graduate • Nairobi, Kenya
             </p>
           </div>
         </motion.div>

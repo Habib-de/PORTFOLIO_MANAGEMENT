@@ -192,11 +192,8 @@ const Contact = () => {
               <div className="mt-8 p-4 bg-green-500/10 rounded-xl border border-green-500/20">
                 <div className="flex items-center gap-3">
                   <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                  <span className="text-green-400 font-medium">Available for freelance work</span>
+                  <span className="text-green-400 font-medium">Available for job and freelance work</span>
                 </div>
-                <p className="text-gray-400 text-sm mt-2">
-                  I'm currently open to new opportunities and collaborations. Let's build something amazing together!
-                </p>
               </div>
             </div>
           </motion.div>
@@ -264,7 +261,7 @@ const Contact = () => {
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    rows="6"
+                    rows="4"
                     className="w-full px-4 py-3 bg-gray-700/50 border border-gray-600 rounded-xl focus:outline-none focus:border-primary transition-colors duration-300 text-white resize-none"
                     placeholder="Tell me about your project, timeline, and budget..."
                   />

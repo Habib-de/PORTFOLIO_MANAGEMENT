@@ -5,12 +5,34 @@ import {
   FaExternalLinkAlt,
   FaPlaneDeparture,
   FaTint,
+  FaBroadcastTower,
+  FaUsers,
   FaArrowRight,
   FaCheckCircle,
 } from 'react-icons/fa';
 
 const Projects = () => {
   const projects = [
+    {
+      title: 'ManPower',
+      tagline: 'SACCO & Chama Finance Platform',
+      description:
+        'A full-stack platform for savings groups, chamas and SACCOs in Kenya: contributions, loans, dividends, investments and meetings. Each group collects with its own M-Pesa setup, a Python ML engine scores loan applications before approval, and churn scoring helps admins step in early.',
+      tech: ['Python', 'Machine Learning', 'NLP', 'M-Pesa'],
+      live: 'https://manpowergroups.com',
+      icon: <FaUsers />,
+      color: 'from-indigo-500 to-blue-600',
+      accent: 'blue',
+      featured: true,
+      features: [
+        'M-Pesa STK Push per Group',
+        'ML Loan Decisions',
+        'Member Churn Prediction',
+        'Contributions & Penalties',
+        'Dividends & Investments',
+        'Meetings & Role-Based Access',
+      ],
+    },
     {
       title: 'Sulultours',
       tagline: 'Tours & Travel Agency Management System',
@@ -30,7 +52,7 @@ const Projects = () => {
       ],
     },
     {
-      title: 'Kaafi Auqa',
+      title: 'Kaafi Aqua',
       tagline: 'Water Refill Shop Management System',
       description:
         'A full-featured water refill shop management system with an integrated Point of Sale (POS), real-time sales tracking, inventory management, and customer records — designed for daily shop operations.',
@@ -46,6 +68,18 @@ const Projects = () => {
         'Inventory Management',
         'Customer Records',
       ],
+    },
+    {
+      title: 'Kulmiye FM',
+      tagline: 'Radio Station Website',
+      description:
+        'Website for Kulmiye FM 90.9, a Garissa radio station offering news, education and entertainment in Somali, Swahili, English and Borana, with listen-live for its audience.',
+      tech: [],
+      live: 'https://www.kulmiyefmkenya.co.ke',
+      icon: <FaBroadcastTower />,
+      color: 'from-emerald-500 to-teal-600',
+      accent: 'emerald',
+      features: ['Listen Live', 'News & Education', 'Multilingual Audience'],
     },
   ];
 
@@ -70,9 +104,8 @@ const Projects = () => {
             Featured <span className="gradient-text">Projects</span>
           </h2>
           <p className="text-gray-400 text-sm md:text-lg max-w-2xl mx-auto">
-            A selection of my featured full-stack management systems — built to
-            solve real-world business problems from travel operations to daily
-            shop sales.{' '}
+            A selection of my work, from business management systems to websites
+            for real organisations.{' '}
             <span className="text-primary font-medium">
               More projects on GitHub.
             </span>
@@ -80,11 +113,11 @@ const Projects = () => {
         </div>
 
         {/* ============ PROJECT CARDS GRID ============ */}
-        <div className="grid lg:grid-cols-2 gap-5 md:gap-8 max-w-5xl mx-auto">
+        <div className="grid lg:grid-cols-3 gap-5 md:gap-6 max-w-6xl mx-auto">
           {projects.map((project) => (
             <article
               key={project.title}
-              className="group relative bg-gradient-to-br from-gray-800/60 to-gray-900/60 rounded-xl md:rounded-2xl overflow-hidden border border-gray-700/50 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300 flex flex-col"
+              className={`group relative bg-gradient-to-br from-gray-800/60 to-gray-900/60 rounded-xl md:rounded-2xl overflow-hidden border border-gray-700/50 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300 flex flex-col ${project.featured ? 'lg:col-span-3' : ''}`}
             >
               {/* ============ HEADER STRIP (compact) ============ */}
               <div
@@ -103,7 +136,7 @@ const Projects = () => {
                       <h3 className="text-lg md:text-2xl font-bold text-white truncate">
                         {project.title}
                       </h3>
-                      <p className="text-[10px] md:text-xs text-white/80 uppercase tracking-wider truncate">
+                      <p className="text-[10px] md:text-xs text-white/80 uppercase tracking-wider">
                         {project.tagline}
                       </p>
                     </div>
@@ -111,6 +144,7 @@ const Projects = () => {
 
                   {/* Action buttons */}
                   <div className="flex gap-1.5 md:gap-2 flex-shrink-0">
+                    {project.github && (
                     <a
                       href={project.github}
                       target="_blank"
@@ -122,6 +156,7 @@ const Projects = () => {
                       <FaGithub size={14} className="md:hidden" />
                       <FaGithub size={16} className="hidden md:block" />
                     </a>
+                    )}
                     {project.live && (
                       <a
                         href={project.live}
@@ -147,11 +182,11 @@ const Projects = () => {
                 </p>
 
                 {/* Features grid — 2 cols on mobile, 2 cols on desktop */}
-                <div className="mb-4">
+                <div className={project.features.length ? "mb-4" : "hidden"}>
                   <p className="text-[10px] md:text-xs text-gray-500 uppercase tracking-wider mb-2 font-semibold">
                     Key Features
                   </p>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5 md:gap-y-2">
+                  <ul className={`grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5 md:gap-y-2 ${project.featured ? 'lg:grid-cols-3' : 'lg:grid-cols-1'}`}>
                     {project.features.map((f) => (
                       <li
                         key={f}
@@ -167,7 +202,7 @@ const Projects = () => {
                 </div>
 
                 {/* Tech Stack */}
-                <div className="mt-auto pt-3 md:pt-4 border-t border-gray-700/50">
+                <div className={project.tech.length ? "mt-auto pt-3 md:pt-4 border-t border-gray-700/50" : "hidden"}>
                   <p className="text-[10px] md:text-xs text-gray-500 uppercase tracking-wider mb-2 font-semibold">
                     Tech Stack
                   </p>
