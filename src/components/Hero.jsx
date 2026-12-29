@@ -56,9 +56,13 @@ const Hero = () => {
 
             {/* Name — fixed mobile overflow, content unchanged */}
             <div>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight">
-                Abib Ahmed
-              </h1>
+              <motion.h1
+  animate={{ backgroundPosition: ['0% 50%', '200% 50%'] }}
+  transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
+  className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight bg-gradient-to-r from-primary via-secondary to-primary bg-[length:200%_auto] bg-clip-text text-transparent"
+>
+  Abib Ahmed
+</motion.h1>
               <div className="h-1 w-20 md:w-24 bg-gradient-to-r from-primary to-secondary rounded-full mt-4 mx-auto lg:mx-0" />
             </div>
 
