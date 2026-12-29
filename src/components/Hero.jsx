@@ -93,13 +93,22 @@ const Hero = () => {
 
             {/* CTA Buttons — same 2 buttons, better mobile sizing */}
             <div className="flex flex-wrap gap-3 md:gap-4 pt-2 justify-center lg:justify-start">
-              <a
-                href="#projects"
-                className="group px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center gap-2 text-sm md:text-base"
-              >
-                View My Work
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
-              </a>
+              <motion.a
+  href="#projects"
+  animate={{
+    boxShadow: [
+      '0 0 0 0 rgba(59,130,246,0.7)',
+      '0 0 0 16px rgba(59,130,246,0)',
+    ],
+  }}
+  transition={{ duration: 1.8, repeat: Infinity }}
+  whileHover={{ scale: 1.05 }}
+  whileTap={{ scale: 0.95 }}
+  className="group px-6 md:px-8 py-3 md:py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-xl flex items-center gap-2 text-sm md:text-base"
+>
+  View My Work
+  <span className="group-hover:translate-x-1 transition-transform">→</span>
+</motion.a>
               <a
                 href="#contact"
                 className="px-6 md:px-8 py-3 md:py-4 border-2 border-primary text-primary font-semibold rounded-xl hover:bg-primary/10 transition-all duration-300 text-sm md:text-base"
