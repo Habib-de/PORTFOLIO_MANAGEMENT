@@ -85,9 +85,10 @@ const Hero = () => {
 
             {/* Description — content unchanged, just tighter line-height */}
          <p className="text-base md:text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-  Computer Science graduate building full-stack web applications with
-  applied machine learning, from finance platforms to booking and
-  point-of-sale systems.
+  Computer Science graduate building intelligent, production-ready web 
+  applications—from fintech platforms to booking and POS systems. Focused 
+  on bridging backend architecture, applied machine learning, and client-facing 
+  engineering to solve real-world business problems.
 </p>
 
             {/* CTA Buttons — same 2 buttons, better mobile sizing */}
