@@ -84,12 +84,11 @@ const Hero = () => {
             </div>
 
             {/* Description — content unchanged, just tighter line-height */}
-            <p className="text-base md:text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Computer Science graduate passionate about building intelligent
-              web applications that combine modern design with machine learning
-              capabilities. I create seamless user experiences powered by
-              cutting-edge technology.
-            </p>
+         <p className="text-base md:text-lg text-gray-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+  Computer Science graduate building full-stack web applications with
+  applied machine learning, from finance platforms to booking and
+  point-of-sale systems.
+</p>
 
             {/* CTA Buttons — same 2 buttons, better mobile sizing */}
             <div className="flex flex-wrap gap-3 md:gap-4 pt-2 justify-center lg:justify-start">
