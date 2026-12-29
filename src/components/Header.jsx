@@ -85,10 +85,10 @@ const Header = () => {
       initial="hidden"
       animate="visible"
       className={`fixed w-full z-50 transition-all duration-500 ${
-        scrolled 
-          ? 'bg-dark/80 backdrop-blur-xl py-3 shadow-2xl' 
-          : 'bg-transparent py-5'
-      }`}
+  scrolled || isOpen
+    ? 'bg-dark/95 backdrop-blur-xl py-3 shadow-2xl' 
+    : 'bg-transparent py-5'
+}`}
     >
       {/* Gradient Border Bottom when scrolled */}
       {scrolled && (
@@ -124,7 +124,7 @@ const Header = () => {
               <h1 className="text-base sm:text-xl font-bold text-white leading-tight">Abib Ahmed</h1>
               <p className="text-[10px] sm:text-xs text-gray-300 flex items-center gap-1">
                 <FaBrain className="text-secondary" size={8} />
-                <span className="whitespace-normal">Software Engineer | Full-Stack & Backend Systems</span>
+                <span className="whitespace-normal">Software Engineer | Full-Stack, Backend &amp; Applied ML</span>
               </p>
             </div>
           </motion.a>
@@ -210,7 +210,7 @@ const Header = () => {
               exit="exit"
               className="lg:hidden mt-4"
             >
-              <div className="glass-effect rounded-2xl p-6 border border-gray-700/50 backdrop-blur-xl">
+              <div className="bg-gray-900 rounded-2xl p-6 border border-gray-700 shadow-2xl">
                 {/* Mobile Nav Items */}
                 <div className="flex flex-col space-y-2">
                   {navItems.map((item) => (
@@ -221,12 +221,12 @@ const Header = () => {
                       className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
                         activeSection === item.href.substring(1)
                           ? 'bg-gradient-to-r from-primary/20 to-secondary/20 text-white border border-primary/30'
-                          : 'text-gray-400 hover:text-white hover:bg-white/5'
+                          : 'text-gray-200 hover:text-white hover:bg-white/5'
                       }`}
                       onClick={() => setIsOpen(false)}
                       whileHover={{ x: 5 }}
                     >
-                      <span className={activeSection === item.href.substring(1) ? 'text-primary' : 'text-gray-500'}>
+                      <span className={activeSection === item.href.substring(1) ? 'text-primary' : 'text-gray-300'}>
                         {item.icon}
                       </span>
                       <span className="font-medium">{item.name}</span>
