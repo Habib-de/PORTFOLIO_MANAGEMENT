@@ -40,8 +40,7 @@ const Projects = () => {
       description:
         'A complete tours and travel agency management system handling bookings for both registered customers and guests, vehicle maintenance tracking, expense management, and compliance records — all in one system.',
       tech: ['React', 'Vite', 'TailwindCSS', 'Spring Boot', 'Java', 'Node.js'],
-      github: 'https://github.com/Habib-de/Sulultours',
-      live: 'https://sulultours.vercel.app',
+      live: 'https://sulultours.com',
       icon: <FaPlaneDeparture />,
       color: 'from-blue-500 to-cyan-500',
       accent: 'blue',
@@ -58,8 +57,7 @@ const Projects = () => {
       description:
         'A full-featured water refill shop management system with an integrated Point of Sale (POS), real-time sales tracking, inventory management, and customer records — designed for daily shop operations.',
       tech: ['React', 'Vite', 'TailwindCSS', 'Spring Boot', 'Java', 'Node.js'],
-      github: 'https://github.com/Habib-de/Kaafi-Auqa',
-      live: 'https://kaafi-auqa.vercel.app',
+      live: 'https://www.kaafiaqua.com',
       icon: <FaTint />,
       color: 'from-cyan-500 to-blue-600',
       accent: 'cyan',
@@ -117,14 +115,14 @@ const Projects = () => {
         <div className="grid lg:grid-cols-3 gap-5 md:gap-6 max-w-6xl mx-auto">
           {projects.map((project) => (
             <motion.article
-  key={project.title}
-  initial={{ opacity: 0, y: 50 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  viewport={{ once: true, amount: 0.2 }}
-  transition={{ duration: 0.6 }}
-  whileHover={{ y: -8 }}
-  className={`group relative bg-gradient-to-br from-gray-800/60 to-gray-900/60 rounded-xl md:rounded-2xl overflow-hidden border border-gray-700/50 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-[border-color,box-shadow] duration-300 flex flex-col ${project.featured ? 'lg:col-span-3' : ''}`}
->
+              key={project.title}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6 }}
+              whileHover={{ y: -8 }}
+              className={`group relative bg-gradient-to-br from-gray-800/60 to-gray-900/60 rounded-xl md:rounded-2xl overflow-hidden border border-gray-700/50 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-[border-color,box-shadow] duration-300 flex flex-col ${project.featured ? 'lg:col-span-3' : ''}`}
+            >
               {/* ============ HEADER STRIP (compact) ============ */}
               <div
                 className={`relative px-5 md:px-6 py-4 md:py-5 bg-gradient-to-r ${project.color} overflow-hidden flex-shrink-0`}
@@ -151,17 +149,17 @@ const Projects = () => {
                   {/* Action buttons */}
                   <div className="flex gap-1.5 md:gap-2 flex-shrink-0">
                     {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 md:w-9 md:h-9 rounded-lg bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-colors"
-                      title="View Source"
-                      aria-label={`${project.title} source code`}
-                    >
-                      <FaGithub size={14} className="md:hidden" />
-                      <FaGithub size={16} className="hidden md:block" />
-                    </a>
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-8 h-8 md:w-9 md:h-9 rounded-lg bg-black/30 backdrop-blur-sm flex items-center justify-center text-white hover:bg-black/50 transition-colors"
+                        title="View Source"
+                        aria-label={`${project.title} source code`}
+                      >
+                        <FaGithub size={14} className="md:hidden" />
+                        <FaGithub size={16} className="hidden md:block" />
+                      </a>
                     )}
                     {project.live && (
                       <a
@@ -224,7 +222,7 @@ const Projects = () => {
                   </div>
                 </div>
               </div>
-           </motion.article>
+            </motion.article>
           ))}
         </div>
 
@@ -236,7 +234,7 @@ const Projects = () => {
           </p>
           <p className="text-gray-500 text-xs md:text-sm mb-5 md:mb-6">
             Browse{' '}
-            <span className="text-primary font-semibold">30+ more</span>{' '}
+            <span className="text-primary font-semibold">more</span>{' '}
             repositories and experiments on my GitHub.
           </p>
           <a
