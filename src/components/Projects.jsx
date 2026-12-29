@@ -1,5 +1,6 @@
 // src/components/Projects.jsx
 import React from 'react';
+import { motion } from 'framer-motion';
 import {
   FaGithub,
   FaExternalLinkAlt,
@@ -115,10 +116,15 @@ const Projects = () => {
         {/* ============ PROJECT CARDS GRID ============ */}
         <div className="grid lg:grid-cols-3 gap-5 md:gap-6 max-w-6xl mx-auto">
           {projects.map((project) => (
-            <article
-              key={project.title}
-              className={`group relative bg-gradient-to-br from-gray-800/60 to-gray-900/60 rounded-xl md:rounded-2xl overflow-hidden border border-gray-700/50 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-all duration-300 flex flex-col ${project.featured ? 'lg:col-span-3' : ''}`}
-            >
+            <motion.article
+  key={project.title}
+  initial={{ opacity: 0, y: 50 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true, amount: 0.2 }}
+  transition={{ duration: 0.6 }}
+  whileHover={{ y: -8 }}
+  className={`group relative bg-gradient-to-br from-gray-800/60 to-gray-900/60 rounded-xl md:rounded-2xl overflow-hidden border border-gray-700/50 hover:border-primary/50 hover:shadow-2xl hover:shadow-primary/10 transition-[border-color,box-shadow] duration-300 flex flex-col ${project.featured ? 'lg:col-span-3' : ''}`}
+>
               {/* ============ HEADER STRIP (compact) ============ */}
               <div
                 className={`relative px-5 md:px-6 py-4 md:py-5 bg-gradient-to-r ${project.color} overflow-hidden flex-shrink-0`}
@@ -218,7 +224,7 @@ const Projects = () => {
                   </div>
                 </div>
               </div>
-            </article>
+           </motion.article>
           ))}
         </div>
 
