@@ -35,7 +35,7 @@ const Footer = () => {
     <footer className="relative bg-gradient-to-b from-gray-900 to-dark overflow-hidden">
       <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="w-full px-4 sm:px-6 lg:px-12 relative z-10">
         {/* Columns */}
         <div className="grid grid-cols-[1fr_2fr] gap-x-4 gap-y-10 py-12 lg:grid-cols-[2fr_1fr_1.5fr] lg:gap-10">
           <div className="col-span-2 lg:col-span-1">
@@ -88,8 +88,8 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Contact, where Tech Stack was */}
-          <div>
+          {/* Contact, pinned to the right edge */}
+          <div className="justify-self-end min-w-0">
             <Heading>Contact</Heading>
             <ul className="space-y-4">
               {contactInfo.map(({ icon, text, href }) => {
