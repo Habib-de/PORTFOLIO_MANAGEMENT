@@ -24,9 +24,9 @@ const areas = [
 ];
 
 const achievements = [
-  'First Class Honors',
-  'Specialized in Machine Learning & AI',
-  "Thesis: 'AI-Powered Web Applications'",
+  { text: 'First Class Honors' },
+  { text: 'Specialized in Machine Learning & AI' },
+  { text: "Thesis: 'AI-Powered Web Applications'", hideOnDesktop: true },
 ];
 
 const card = 'rounded-2xl border border-gray-700/50 bg-gray-800/40 p-6';
@@ -43,18 +43,27 @@ const About = () => (
       </p>
 
       <div className="grid lg:grid-cols-5 gap-5">
-        <div className={`${card} lg:col-span-2`}>
+        <div className={`${card} lg:col-span-2 flex flex-col`}>
           <FaUniversity className="text-primary text-3xl mb-4" />
           <h3 className="text-2xl font-bold text-white">BSc in Computer Science</h3>
           <p className="text-primary font-semibold mb-6">University of Nairobi</p>
           <ul className="space-y-3">
-            {achievements.map((a) => (
-              <li key={a} className="flex gap-3 text-gray-300">
+            {achievements.map(({ text, hideOnDesktop }) => (
+              <li key={text} className={`flex gap-3 text-gray-300 ${hideOnDesktop ? 'lg:hidden' : ''}`}>
                 <span className="mt-2 w-1.5 h-1.5 shrink-0 rounded-full bg-secondary" />
-                {a}
+                {text}
               </li>
             ))}
           </ul>
+
+          {/* Photo fills the rest of the card on desktop */}
+          <div className="hidden lg:block relative flex-1 min-h-[18rem] mt-6">
+            <img
+              src="/images/profile.png"
+              alt="Abib Ahmed"
+              className="absolute inset-0 w-full h-full rounded-xl object-cover object-top"
+            />
+          </div>
         </div>
 
         <div className="lg:col-span-3 space-y-5">
