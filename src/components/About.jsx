@@ -56,14 +56,13 @@ const About = () => (
             ))}
           </ul>
 
-          {/* Photo fills the rest of the card on desktop */}
-          <div className="hidden lg:block relative flex-1 min-h-[18rem] mt-6">
-            <img
-              src="/images/profile.png"
-              alt="Abib Ahmed"
-              className="absolute inset-0 w-full h-full rounded-xl object-cover object-top"
-            />
-          </div>
+          {/* Photo fills the leftover height without stretching the card */}
+          <div
+            role="img"
+            aria-label="Abib Ahmed"
+            className="hidden lg:block flex-1 min-h-[12rem] mt-6 rounded-xl bg-cover bg-top"
+            style={{ backgroundImage: "url('/images/profile.png')" }}
+          />
         </div>
 
         <div className="lg:col-span-3 space-y-5">
