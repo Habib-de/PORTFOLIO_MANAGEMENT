@@ -1,6 +1,5 @@
 // src/components/Footer.jsx
 import React from 'react';
-import { motion } from 'framer-motion';
 import {
   FaGithub, FaLinkedin, FaTwitter, FaEnvelope,
   FaArrowUp, FaArrowRight, FaMapMarkerAlt, FaPhone, FaRegCopyright,
@@ -37,39 +36,9 @@ const Footer = () => {
       <div className="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
-        {/* Attention banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="py-14 md:py-20 text-center border-b border-gray-800"
-        >
-          <p className="inline-flex items-center gap-2 text-sm text-green-400 mb-5">
-            <span className="relative flex w-2.5 h-2.5">
-              <span className="absolute inline-flex w-full h-full rounded-full bg-green-400 opacity-75 motion-safe:animate-ping" />
-              <span className="relative inline-flex w-2.5 h-2.5 rounded-full bg-green-400" />
-            </span>
-            Open to opportunities in 2027
-          </p>
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-8">
-            Got an idea?{' '}
-            <span className="block bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-              Let’s ship it.
-            </span>
-          </h2>
-          <a
-            href={`mailto:${EMAIL}`}
-            className="group inline-flex items-center justify-center gap-3 w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-semibold shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/50 transition-shadow"
-          >
-            Email me
-            <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
-          </a>
-        </motion.div>
-
         {/* Columns */}
-        <div className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1.5fr]">
-          <div className="md:col-span-2 lg:col-span-1">
+        <div className="grid grid-cols-[1fr_2fr] gap-x-4 gap-y-10 py-12 lg:grid-cols-[2fr_1fr_1.5fr] lg:gap-10">
+          <div className="col-span-2 lg:col-span-1">
             <div className="flex items-center gap-4 mb-4">
               <div className="shrink-0 rounded-full p-1 bg-gradient-to-br from-primary to-secondary">
                 <img
@@ -128,9 +97,9 @@ const Footer = () => {
                   <li key={text}>
                     <Tag
                       href={href}
-                      className={`group flex items-center gap-3 text-sm text-gray-400 ${href ? 'hover:text-white' : ''}`}
+                      className={`group flex items-center gap-2 sm:gap-3 text-xs sm:text-sm text-gray-400 ${href ? 'hover:text-white' : ''}`}
                     >
-                      <span className="shrink-0 p-2.5 rounded-lg bg-gray-800/60 group-hover:bg-primary/20">
+                      <span className="shrink-0 p-2 sm:p-2.5 rounded-lg bg-gray-800/60 group-hover:bg-primary/20">
                         {icon}
                       </span>
                       <span className="min-w-0 break-all">{text}</span>
@@ -143,18 +112,34 @@ const Footer = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="flex justify-between items-center gap-4 py-6 border-t border-gray-800">
+        <div className="flex flex-col md:flex-row md:justify-between items-center gap-5 py-6 border-t border-gray-800">
           <p className="flex items-center gap-2 text-gray-400 text-sm">
             <FaRegCopyright />
             {currentYear} Abib Ahmed. All rights reserved.
           </p>
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="Scroll to top"
-            className="p-3 rounded-xl bg-gray-800/60 text-gray-400 hover:text-white hover:bg-primary transition-colors"
-          >
-            <FaArrowUp />
-          </button>
+
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-4">
+            <p className="text-lg font-extrabold text-white">
+              Got an idea?{' '}
+              <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                Let’s ship it.
+              </span>
+            </p>
+            <a
+              href={`mailto:${EMAIL}`}
+              className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-primary to-secondary text-white text-sm font-semibold shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-shadow"
+            >
+              Email me
+              <FaArrowRight className="group-hover:translate-x-1 transition-transform" />
+            </a>
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              aria-label="Scroll to top"
+              className="p-3 rounded-xl bg-gray-800/60 text-gray-400 hover:text-white hover:bg-primary transition-colors"
+            >
+              <FaArrowUp />
+            </button>
+          </div>
         </div>
       </div>
     </footer>
